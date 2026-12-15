@@ -34,7 +34,11 @@ The design system:
 | About | `/about/`, `/about/careers/`, `/events/` |
 | Spanish | `/es/` |
 | Guides | `/guides/`, plus 39 getting here guides (the 15 towns on the live site, 20 more Boston neighborhoods, cities and towns, and 4 landmarks), 8 shopping guides and 11 learn articles. Every live guide address is kept. |
+| Locations | `/locations/`: the 39 getting here guides in three groups (14 Boston neighborhoods, 19 cities and towns nearby, 6 landmarks) |
+| Learn | `/learn/`: the 19 guides in three groups (At Chelsea Bud, Know the shelf, Massachusetts rules) |
 | Accessibility | `/accessibility/` |
+
+Every page is one click from the home page. The header has four menus: Menu (the seven categories and all 24 brand pages), Locations (all 39 places), Learn (all 19 guides) and About. The phone menu carries the same lists, and the footer and the home page link to the same pages.
 
 Product photos, names and prices come from the store's live menu as captured on December 15, 2026. Every product links to the live menu for today's price and for ordering.
 

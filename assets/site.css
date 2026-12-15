@@ -763,3 +763,87 @@ html.gate-lock { overflow: hidden; }
 /* guides hub: the jump links sit close to the first group */
 .band--jump { padding-bottom: 0; }
 .band--jump + .band { padding-top: clamp(36px, 4vw, 56px); }
+
+/* ---------- header menus: Menu, Locations, Learn and About (revision 2) ---------- */
+.nav__menu { position: static; }
+.nav__menu--small { position: relative; }
+.nav__menu > button[aria-current]::after { transform: scaleX(1); }
+.mega { top: calc(100% + 10px); width: min(68rem, calc(100vw - 2rem)); }
+.mega::before { content: ""; position: absolute; left: 0; right: 0; top: -1.75rem; height: 1.75rem; }
+.mega--small { top: calc(100% + 25px); width: 14rem; }
+.mega__in { max-height: calc(100vh - var(--hdr) - 28px); overflow-y: auto; overscroll-behavior: contain; }
+.mega--small .mega__in { display: block; padding: 10px 18px; }
+.mega__in--menu { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 22px; padding: 18px 22px 18px 18px; }
+.mega__cats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-content: start; }
+.mega__in--menu .mega__cat { min-height: 112px; }
+.mega__in--menu .mega__cat img { width: 50%; right: -6px; top: -10px; }
+.mega__cat b, .mega__cat small { position: relative; z-index: 1; }
+.mega__in--menu .mega__more { grid-column: span 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18px; align-content: center; padding: 4px 6px; }
+.mega__in--places { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) minmax(0, 1.3fr); gap: 6px 28px; padding: 22px 24px 16px; }
+.mega__in--learn { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 28px; padding: 22px 24px 16px; }
+.mega__col { min-width: 0; }
+.mega__h { margin: 0 0 6px; font: 800 .8125rem/1.2 var(--f-body); text-transform: uppercase; letter-spacing: .14em; color: var(--muted); }
+.mega__list { list-style: none; margin: 0; padding: 0; column-gap: 20px; }
+.mega__list--2 { columns: 2; }
+.mega__list--3 { columns: 3; }
+.mega__list li { break-inside: avoid; }
+.mega__list a { display: block; padding: 5px 0; font: 650 .9rem/1.3 var(--f-body); color: var(--ink); text-decoration: none; }
+.mega__list a:hover, .mega__list a:focus-visible { color: var(--azul); text-decoration: underline; text-underline-offset: 3px; }
+.mega__foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; margin-top: 10px; padding-top: 12px; border-top: 1.5px solid rgba(23, 18, 14, .15); }
+.mega__store { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+.mega__store svg { width: 22px; height: 22px; flex: none; }
+.mega__store b { display: block; font: 800 .95rem/1.2 var(--f-display); }
+.mega__store small { display: block; font: 600 .8125rem/1.3 var(--f-body); color: var(--muted); }
+.mega__note { font-size: .9rem; color: var(--muted); }
+
+/* ---------- phone menu: Locations, Learn, Brands and About open and close ---------- */
+.drawer__groups { padding: 4px var(--gut) 12px; }
+.drawer__grp { border-bottom: 1.5px solid rgba(23, 18, 14, .12); }
+.drawer__grp > summary { list-style: none; display: flex; align-items: center; gap: 10px; min-height: 54px; font: 800 1.25rem/1.1 var(--f-display); letter-spacing: -.01em; cursor: pointer; }
+.drawer__grp > summary::-webkit-details-marker { display: none; }
+.drawer__grp > summary small { font: 800 .8125rem/1 var(--f-body); color: var(--muted); letter-spacing: 0; }
+.drawer__grp > summary svg { width: 18px; height: 18px; margin-left: auto; transition: transform .25s; }
+.drawer__grp[open] > summary svg { transform: rotate(180deg); }
+.drawer__body { padding: 0 0 14px; }
+.drawer__h { margin: 10px 0 2px; font: 800 .8125rem/1.2 var(--f-body); text-transform: uppercase; letter-spacing: .14em; color: var(--muted); }
+.drawer__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 14px; }
+.drawer__list a { display: flex; align-items: center; min-height: 44px; padding: 4px 0; font: 650 1rem/1.25 var(--f-body); color: var(--ink); text-decoration: none; }
+.drawer__all { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 4px; font: 800 .95rem/1 var(--f-body); color: var(--ink); }
+.drawer__all svg { width: 16px; height: 16px; }
+
+/* ---------- footer: every place guide, grouped; folded on phones by script ---------- */
+.ftr__places { padding-bottom: clamp(28px, 4vw, 44px); }
+.ftr__places > details { border-top: 1.5px solid rgba(251, 246, 236, .18); padding-top: 22px; }
+.ftr__places summary { list-style: none; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
+.ftr__places summary::-webkit-details-marker { display: none; }
+.ftr__places summary h2 { margin: 0; }
+.ftr__places summary svg { width: 16px; height: 16px; color: var(--oro); transition: transform .25s; }
+.ftr__places details[open] summary svg { transform: rotate(180deg); }
+.ftr__groups { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.6fr) minmax(0, 1fr); gap: 24px 40px; margin-top: 14px; }
+.ftr__groups h3 { margin: 0 0 12px; font: 800 .8125rem/1.2 var(--f-body); letter-spacing: .12em; text-transform: uppercase; color: rgba(251, 246, 236, .72); }
+@media (max-width: 66.25rem) { .ftr__groups { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 37.5rem) { .ftr__groups { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- home and visit: every place, grouped ---------- */
+.places { display: grid; gap: 20px; }
+.places__grp h3 { margin: 0 0 10px; font: 800 .8125rem/1.2 var(--f-body); text-transform: uppercase; letter-spacing: .14em; color: var(--muted); }
+.places .towns { margin: 0; }
+
+/* cards fill their row, so the Read links line up; brand tiles in rows that 12 divides */
+.gcards > li { display: flex; }
+.gcards > li > .gcard { flex: 1 1 auto; width: 100%; }
+.tiles--four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 73.75rem) { .tiles--four { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 56.25rem) { .tiles--four { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
+@media (max-width: 37.5rem) { .tiles--four .tile { padding: 12px; } }
+
+/* article "More in" tiles: six or three, in full rows */
+.tiles--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 56.25rem) { .tiles--three { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 37.5rem) { .tiles--three { grid-template-columns: minmax(0, 1fr); } }
+/* phone breadcrumbs: the 44 px tap box and the current page sit on one line, underline under the word */
+@media (max-width: 37.5rem) {
+  .crumbs { align-items: center; row-gap: 0; }
+  .crumbs li { display: inline-flex; align-items: center; }
+  .crumbs a { border-bottom: 0; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+}
