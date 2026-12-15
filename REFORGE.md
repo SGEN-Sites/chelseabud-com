@@ -1,9 +1,9 @@
-# Reforge record: chelseabud-com
+# Reforge record — chelseabud-com
 
 - Source: https://chelseabud.com/stores/chelsea-dispensary
 - Preview: https://sgen-sites.github.io/chelseabud-com/
 - Repo: https://github.com/SGEN-Sites/chelseabud-com
-- Built: 2026-12-15T07:58:46.330Z
+- Built: 2026-12-15T08:44:07.566Z
 - Gate: NOT-READY  (2 pass / 1 fail / 3 unproven)
 
 Every publish is one commit in this repo. Nothing is force-pushed, so each edit is
