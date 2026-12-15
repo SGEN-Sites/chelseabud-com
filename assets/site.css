@@ -847,3 +847,32 @@ html.gate-lock { overflow: hidden; }
   .crumbs li { display: inline-flex; align-items: center; }
   .crumbs a { border-bottom: 0; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
 }
+
+/* revision 3 (2026-12-15), from the desktop and phone refuters */
+/* keyboard focus in a hidden header brings the header back */
+.hdr.is-hidden:has(:focus-visible) { transform: none; }
+/* a closing panel takes no pointer while it fades (the script also makes it inert) */
+.mega:not(.is-open) { pointer-events: none; }
+/* the hover bridge covers only the gap under the header row, never the row's own controls */
+.mega::before { top: -10px; height: 10px; }
+.mega--small::before { top: -25px; height: 25px; }
+/* while a panel is open only its own button is underlined, not the current section's too */
+.nav:has(.nav__menu > button[aria-expanded="true"]) > a[aria-current="page"]::after,
+.nav:has(.nav__menu > button[aria-expanded="true"]) .nav__menu > button[aria-current]:not([aria-expanded="true"])::after { transform: scaleX(0); }
+/* three columns read down, rows aligned across columns */
+.mega__list--3 { columns: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(var(--rows, 8), auto); grid-auto-flow: column; }
+/* category photos: the whole product inside the tile corner; the label keeps a halo of the tile colour */
+.mega__in--menu .mega__cat img { width: 50%; height: calc(100% + 8px); top: -8px; right: -4px; object-fit: contain; object-position: right top; }
+.mega__cat b, .mega__cat small { text-shadow: 0 0 6px var(--c), 0 0 3px var(--c), 0 0 1px var(--c); }
+/* the card arrow is decoration: a tap on it reaches the card link under it */
+.pcard__go { pointer-events: none; }
+/* the phone menu shows the open-now line, and its two-column lists keep items apart */
+.drawer__foot .hdr__open { display: inline-flex; justify-self: start; }
+.drawer__list { row-gap: 8px; }
+@media (max-width: 37.5rem) {
+  .sources li a { display: inline-flex; align-items: center; min-height: 44px; padding-block: 4px; }
+  .crumbs { flex-wrap: nowrap; }
+  .crumbs li { flex: none; }
+  .crumbs li[aria-current] { flex: 0 1 auto; min-width: 0; display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 44px; }
+  .phero h1 { font-size: clamp(1.75rem, 9vw, 2.7rem); -webkit-hyphens: auto; hyphens: auto; overflow-wrap: break-word; }
+}

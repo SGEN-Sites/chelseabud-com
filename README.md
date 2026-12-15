@@ -33,16 +33,17 @@ The design system:
 | Visit | `/visit/`, `/contact/`, `/faq/` |
 | About | `/about/`, `/about/careers/`, `/events/` |
 | Spanish | `/es/` |
-| Guides | `/guides/`, plus 39 getting here guides (the 15 towns on the live site, 20 more Boston neighborhoods, cities and towns, and 4 landmarks), 8 shopping guides and 11 learn articles. Every live guide address is kept. |
-| Locations | `/locations/`: the 39 getting here guides in three groups (14 Boston neighborhoods, 19 cities and towns nearby, 6 landmarks) |
+| Guides | 19 guides at `/guides/<guide>/`: 8 about shopping at Chelsea Bud and 11 learn articles. `/guides/`, the live site's guide index address, shows the Learn hub. |
 | Learn | `/learn/`: the 19 guides in three groups (At Chelsea Bud, Know the shelf, Massachusetts rules) |
 | Accessibility | `/accessibility/` |
 
-Every page is one click from the home page. The header has four menus: Menu (the seven categories and all 24 brand pages), Locations (all 39 places), Learn (all 19 guides) and About. The phone menu carries the same lists, and the footer and the home page link to the same pages.
+Every page is one click from the home page. The header has three menus: Menu (the seven categories and all 24 brand pages), Learn (all 19 guides) and About. The phone menu carries the same lists, and the footer and the home page link to the same pages.
+
+Chelsea Bud is one store, at 267 Broadway, so the site has no pages for other towns or locations. The visit page covers hours, parking, directions and transit. The live site's getting here pages for 15 nearby towns are not carried; at launch their addresses should redirect to `/visit/`.
 
 Product photos, names and prices come from the store's live menu as captured on December 15, 2026. Every product links to the live menu for today's price and for ordering.
 
-The inner pages are organized by place, by brand and by topic. Drive distances and times come from OpenStreetMap routing to the store and do not include traffic. Each added guide lists its sources, and a second reviewer checked every added page against those sources.
+The inner pages are organized by brand and by topic. Each added guide lists its sources, and a second reviewer checked every added page against those sources.
 
 ## Imagery
 

@@ -73,23 +73,47 @@
   w.addEventListener('scroll', function () { if (!ticking) { ticking = true; w.requestAnimationFrame(onScroll); } }, { passive: true });
   w.addEventListener('resize', function () { w.requestAnimationFrame(onScroll); });
 
-  /* ---------- mega menus (Menu, Locations, Learn, About): one open at a time ---------- */
-  var megaSets = [];
+  /* ---------- mega menus: one open at a time ----------
+     Hover opens after a short pause (90 ms, or 180 ms while another panel is open), so a pointer passing over the row,
+     or crossing a neighbour on its way into a wide panel, opens nothing. The click that follows a hover keeps the panel
+     open and a second click closes it; keyboard Enter toggles. A closed panel is inert at once, so while it fades it
+     takes no focus and no pointer. Escape returns focus to the button only when focus was in that menu. */
+  var megaSets = [], canHover = w.matchMedia('(hover: hover)');
+  var anyMegaOpen = function () { return !!$('.mega.is-open'); };
   $$('[data-mega]').forEach(function (btn) {
     var panel = d.getElementById(btn.getAttribute('aria-controls'));
     if (!panel) return;
-    var closeT;
-    function set(open) {
+    var wrap = btn.parentNode, openT, closeT, byHover = false;
+    function set(open, hover) {
+      clearTimeout(openT); clearTimeout(closeT);
       if (open) megaSets.forEach(function (f) { if (f !== set) f(false); });
+      byHover = !!(open && hover);
       btn.setAttribute('aria-expanded', open ? 'true' : 'false'); panel.classList.toggle('is-open', open);
+      panel.inert = !open;
     }
+    panel.inert = true;
     megaSets.push(set);
-    btn.addEventListener('click', function () { set(btn.getAttribute('aria-expanded') !== 'true'); });
-    var wrap = btn.parentNode;
-    wrap.addEventListener('mouseenter', function () { clearTimeout(closeT); if (w.matchMedia('(hover: hover)').matches) set(true); });
-    wrap.addEventListener('mouseleave', function () { closeT = setTimeout(function () { set(false); }, 160); });
+    btn.addEventListener('click', function (e) {
+      var isOpen = btn.getAttribute('aria-expanded') === 'true';
+      if (isOpen && byHover && e.detail > 0) { byHover = false; return; }
+      set(!isOpen);
+    });
+    wrap.addEventListener('mouseenter', function () {
+      clearTimeout(closeT);
+      if (!canHover.matches || btn.getAttribute('aria-expanded') === 'true') return;
+      clearTimeout(openT);
+      openT = setTimeout(function () { set(true, true); }, anyMegaOpen() ? 180 : 90);
+    });
+    wrap.addEventListener('mouseleave', function () {
+      clearTimeout(openT);
+      if (canHover.matches && btn.getAttribute('aria-expanded') === 'true') closeT = setTimeout(function () { set(false); }, 260);
+    });
     wrap.addEventListener('focusout', function (e) { if (e.relatedTarget && !wrap.contains(e.relatedTarget)) set(false); });
-    d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && panel.classList.contains('is-open')) { set(false); btn.focus(); } });
+    d.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape' || !panel.classList.contains('is-open')) return;
+      var inside = wrap.contains(d.activeElement);
+      set(false); if (inside) btn.focus();
+    });
     d.addEventListener('click', function (e) { if (!wrap.contains(e.target)) set(false); });
   });
 
@@ -99,16 +123,24 @@
   /* ---------- drawer ---------- */
   var toggle = $('.hdr__toggle'), drawer = $('.drawer');
   if (toggle && drawer) {
-    var setD = function (open) {
+    var setD = function (open, quiet) {
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
       drawer.classList.toggle('is-open', open); drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
       root.classList.toggle('gate-lock', open || gateOpen());
-      if (open) { var c = $('.drawer__close', drawer); if (c) c.focus(); } else toggle.focus();
+      if (open) { var c = $('.drawer__close', drawer); if (c) c.focus(); } else if (!quiet) toggle.focus();
     };
     toggle.addEventListener('click', function () { setD(true); });
     $$('[data-drawer-close]', drawer).forEach(function (b) { b.addEventListener('click', function () { setD(false); }); });
     d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && drawer.classList.contains('is-open')) setD(false); });
   }
+
+  /* ---------- back/forward cache: a restored page comes back with every menu closed ---------- */
+  w.addEventListener('pageshow', function (e) {
+    if (!e.persisted) return;
+    megaSets.forEach(function (f) { f(false); });
+    if (toggle && drawer && drawer.classList.contains('is-open')) setD(false, true);
+    $$('.drawer__grp[open]').forEach(function (g) { g.open = false; });
+  });
 
   /* ---------- reveals: IntersectionObserver with a fail-safe; nothing stays hidden ---------- */
   var rvs = $$('.rv');
