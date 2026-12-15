@@ -1,4 +1,4 @@
-# Reforge record — chelseabud-com
+# Reforge record: chelseabud-com
 
 - Source: https://chelseabud.com/stores/chelsea-dispensary
 - Preview: https://sgen-sites.github.io/chelseabud-com/
