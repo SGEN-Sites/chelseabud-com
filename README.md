@@ -29,13 +29,16 @@ The design system:
 | Section | Pages |
 |---|---|
 | Home | `/` |
-| Menu | `/menu/`, plus seven categories (flower, pre-rolls, vaporizers, concentrates, edibles, tinctures, accessories), `/brands/`, `/deals/` |
+| Menu | `/menu/`, plus seven categories (flower, pre-rolls, vaporizers, concentrates, edibles, tinctures, accessories), `/brands/` with 24 brand pages, `/deals/` |
 | Visit | `/visit/`, `/contact/`, `/faq/` |
 | About | `/about/`, `/about/careers/`, `/events/` |
 | Spanish | `/es/` |
-| Guides | `/guides/`, plus 15 town guides and 8 shopping guides. Every live guide address is kept, and two new guides are added. |
+| Guides | `/guides/`, plus 39 getting here guides (the 15 towns on the live site, 20 more Boston neighborhoods, cities and towns, and 4 landmarks), 8 shopping guides and 11 learn articles. Every live guide address is kept. |
+| Accessibility | `/accessibility/` |
 
 Product photos, names and prices come from the store's live menu as captured on December 15, 2026. Every product links to the live menu for today's price and for ordering.
+
+The inner pages are organized by place, by brand and by topic. Drive distances and times come from OpenStreetMap routing to the store and do not include traffic. Each added guide lists its sources, and a second reviewer checked every added page against those sources.
 
 ## Imagery
 
@@ -46,7 +49,7 @@ All people, places and product scenes on this site are AI-generated for this con
 - **Age gate:** every page opens behind a 21+ age gate (935 CMR 500.105(4)(b)13).
 - **Required warnings:** the footer carries "Please Consume Responsibly", the state warnings and the FDA statement (935 CMR 500.105(4)(a)7 and (a)8).
 - **No advertised promotions:** no discounts, free items, multi-buy offers, points or loyalty programs (935 CMR 500.105(4)(b)20 and the Cannabis Control Commission bulletin of May 21, 2024). The offers page sends visitors to the live menu instead.
-- **Prices:** prices appear only in the menu catalogue pages (935 CMR 500.105(4)(a)6 and (b)18).
+- **Prices:** prices appear only in the menu catalogue pages, which include the brand pages, each a brand's slice of the menu (935 CMR 500.105(4)(a)6 and (b)18). The guides show products without prices.
 - **No claims about effects:** there are no effect or health claims, so the live site's "shop by feeling" links are not carried over.
 
 ## For the client to confirm
@@ -58,6 +61,7 @@ All people, places and product scenes on this site are AI-generated for this con
 - A public email address, if there is one.
 - The careers roles.
 - Counsel's reading of the offers and rewards rules above.
+- The bus stops, transit details and state rules quoted in the guides, as of December 2026, before launch.
 
 ## Build
 
